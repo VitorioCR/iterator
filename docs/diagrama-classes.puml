@@ -1,0 +1,55 @@
+@startuml diagrama-classes
+skinparam classAttributeIconSize 0
+skinparam classFontStyle Bold
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+package "padroes.iterator.aeroporto" {
+
+    interface "Iterable<Voo>" as Iterable {
+        +iterator() : Iterator<Voo>
+    }
+
+    interface "Iterator<Voo>" as Iterator {
+        +hasNext() : boolean
+        +next() : Voo
+    }
+
+    class Voo {
+        - codigo  : String
+        - origem  : String
+        - destino : String
+        - ativo   : boolean
+        --
+        +getCodigo()  : String
+        +setCodigo(String) : void
+        +getOrigem()  : String
+        +setOrigem(String) : void
+        +getDestino() : String
+        +setDestino(String) : void
+        +isAtivo()    : boolean
+        +setAtivo(boolean) : void
+        +toString()   : String
+    }
+
+    class Aeroporto {
+        - voos : List<Voo>
+        --
+        +Aeroporto(Voo...)
+        +iterator() : Iterator<Voo>
+    }
+
+    class Estatisticas {
+        {static} +contarVoosAtivos(Aeroporto) : Integer
+        {static} +contarTotalVoos(Aeroporto) : Integer
+        {static} +contarVoosPorDestino(Aeroporto, String) : Integer
+    }
+}
+
+Aeroporto  ..|>  Iterable   : implements
+Aeroporto  ..>   Iterator   : uses
+Aeroporto  "1" *-- "1..*" Voo : contém
+Estatisticas ..> Aeroporto  : usa
+Estatisticas ..> Voo        : usa
+
+@enduml
